@@ -1,4 +1,5 @@
 """Shared configuration flags for the Fruit Ninja style webcam game."""
+from dataclasses import dataclass
 from pathlib import Path
 
 # Camera and window config
@@ -9,20 +10,34 @@ WINDOW_NAME = "AI Fruit Ninja"
 TARGET_FPS = 60
 
 # Gameplay tuning
-INITIAL_SPAWN_INTERVAL = 1.15  # seconds
-MIN_SPAWN_INTERVAL = 0.28
-SPAWN_ACCELERATION = 0.017  # faster spawns per point
-GRAVITY = 1850.0  # pixels / s^2
-FRUIT_MIN_RADIUS = 42
-FRUIT_MAX_RADIUS = 86
-MIN_THROW_SPEED = 1250
-MAX_THROW_SPEED = 1650
-SLICE_SPEED_THRESHOLD = 900  # pixels / s
+INITIAL_SPAWN_INTERVAL = 1.65  # seconds
+MIN_SPAWN_INTERVAL = 1.10
+SPAWN_ACCELERATION = 0.07  # seconds per level
+POINTS_PER_LEVEL = 40
+GRAVITY = 850.0  # pixels / s^2 at the reference camera height
+FRUIT_MIN_RADIUS = 48
+FRUIT_MAX_RADIUS = 69
+SLICE_SPEED_THRESHOLD = 360  # pixels / s at the reference camera height
+MAX_TRACKING_GAP = 0.12
+PALM_HOLD = 0.6
+BUTTON_HOLD = 0.8
 STARTING_LIVES = 15
 BOMB_INSTANT_FAIL = True
 COMBO_WINDOW = 1.1
 MAX_COMBO = 4.5
-TRAIL_HISTORY = 18
+TRAIL_DURATION = 0.15
+
+PACE_OPTIONS = (("Relaxed", 1.25), ("Normal", 1.0), ("Fast", 0.74), ("Turbo", 0.55))
+FLIGHT_OPTIONS = (("Slow", 0.8), ("Normal", 1.0), ("Fast", 1.25))
+MAX_FRUIT_PER_WAVE = 4
+
+
+@dataclass(frozen=True)
+class GameSettings:
+    pace: int = 1
+    fruit_count: int = 1
+    flight_speed: int = 1
+    bombs: bool = True
 
 # Asset handling
 PROJECT_ROOT = Path(__file__).resolve().parents[1]

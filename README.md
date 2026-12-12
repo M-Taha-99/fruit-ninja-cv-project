@@ -1,27 +1,35 @@
-# Webcam Fruit Ninja
+# Webcam Fruit Slicer
 
-A touchless take on the classic Fruit Ninja experience that turns any webcam into a slicing arena. MediaPipe tracks your index finger in real time, OpenCV renders transparent PNG sprites over the camera feed, and a lightweight physics loop powers the fruit throws, gravity, bombs, and combo system.
+Use your webcam and index finger to slice flying fruit. Swiping through several fruits in quick succession increases your combo multiplier. Missed fruit cost a life, and slicing a bomb ends the round.
 
-## Features
-- **Hand tracking:** MediaPipe Hands follows your index finger tip with sub-pixel smoothing.
-- **Arcade physics:** Fruit fire out of the bottom of the frame, peak near the top, then crash back down with gravity and dynamic spawn speeds.
-- **High-fidelity sprites:** Procedurally shaded watermelons, bananas, apples, oranges, pineapples, hearts, splashes, and bombs regenerated automatically whenever art updates ship.
-- **Stylized HUD + trail:** Wood-tone HUD blocks, glowing combo popups, and a golden blade trail mimic the original Fruit Ninja presentation.
-- **Combos + bombs:** Chaining slices inside the combo window ramps multipliers while nicking a bomb ends the round immediately.
-- **Quick controls:** `Q` quits, `R` restarts after a game over.
+## Run locally
 
-## Getting Started
-1. **Create a virtual environment (recommended).**
-   ```powershell
-   py -3 -m venv .venv
-   .venv\Scripts\activate
-   ```
-2. **Install dependencies.**
-   ```powershell
-   pip install -r requirements.txt
-   ```
-3. **Run the game.** Use module mode so the relative imports resolve:
-   ```powershell
-   python -m src.main
-   ```
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m src.main
+```
 
+## Controls
+
+| Action | Hand control | Keyboard |
+| --- | --- | --- |
+| Slice | Point with your index finger and swipe through fruit | |
+| Pause | Hold an open palm for 0.6 seconds | `P` |
+| Resume | Lower your palm, then point at **Resume** for 0.8 seconds | `P` |
+| End the round | Pause, then point at **End Round** for 0.8 seconds | `E` while paused |
+| Play again | Point at **Play Again** for 0.8 seconds | `A` or `R` on the results screen |
+| Quit | | `Q` |
+
+The results show your final score, session best, fruit sliced, and why the round ended. The session best resets when you close the game.
+
+## Pause menu settings
+
+Click a control or point and hold to adjust the game while it is paused. Move off a control before pointing at it again.
+
+- **Throw pace** controls how often a new wave launches, from Relaxed to Turbo.
+- **Fruit per wave** sets how many fruit launch together, from one to four.
+- **Flight speed** changes how quickly newly thrown fruit and bombs move through the same arc.
+- **Bombs** controls whether new waves can include a bomb alongside the fruit.
+
+Changes apply to new throws and carry over when you play again. **Restore Defaults** resets all four settings.
