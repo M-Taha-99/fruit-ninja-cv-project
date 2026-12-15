@@ -1,4 +1,9 @@
 .venv/
 __pycache__/
 *.pyc
+# Ignore all Markdown files
 *.md
+
+# Exceptions
+!README.md
+!AGENTS.md
